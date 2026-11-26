@@ -38,12 +38,12 @@ function Calendar() {
     <main className="mx-auto flex w-full max-w-md flex-col gap-6 px-5 py-6">
       <h1 className="text-2xl font-bold text-blue-900">Calendário</h1>
 
-      <section>
+      <section className="rounded-2xl bg-white px-4 py-3 shadow-sm">
         <div className="flex items-center justify-between">
           <button
             onClick={previousMonth}
             disabled={isFirstMonth}
-            className="rounded-full p-2 text-blue-600 hover:bg-blue-50 cursor-pointer"
+            className="rounded-full p-2 text-blue-600 transition hover:bg-blue-50 disabled:cursor-not-allowed disabled:opacity-30 cursor-pointer"
           >
             ←
           </button>
@@ -55,14 +55,14 @@ function Calendar() {
           <button
             onClick={nextMonth}
             disabled={isCurrentMonth}
-            className="rounded-full p-2 text-blue-600 hover:bg-blue-50 cursor-pointer"
+            className="rounded-full p-2 text-blue-600 transition hover:bg-blue-50 disabled:cursor-not-allowed disabled:opacity-30 cursor-pointer"
           >
             →
           </button>
         </div>
       </section>
 
-      <section>
+      <section className="rounded-3xl border border-slate-100 bg-white p-5 shadow-sm">
         <div className="grid grid-cols-7 gap-2 text-center">
           {["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"].map((day) => (
             <span key={day} className="text-xs font-semibold text-slate-400">
@@ -77,11 +77,17 @@ function Calendar() {
 
           {Array.from({ length: daysInMonth }).map((_, index) => {
             const day = index + 1;
+            const isToday =
+              day === today.getDate() &&
+              month === today.getMonth() &&
+              year === today.getFullYear();
 
             return (
               <span
                 key={day}
-                className="flex aspect-square items-center justify-center rounded-full text-sm text-slate-700"
+                className={`flex aspect-square items-center justify-center rounded-full text-sm font-medium ${
+                  isToday ? "bg-blue-600 text-white" : "text-slate-700"
+                }`}
               >
                 {day}
               </span>
