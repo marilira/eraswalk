@@ -29,6 +29,11 @@ function Calendar() {
     });
   }
 
+  const year = currentDate.getFullYear();
+  const month = currentDate.getMonth();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const firstDayOfMonth = new Date(year, month, 1).getDay();
+
   return (
     <main className="mx-auto flex w-full max-w-md flex-col gap-6 px-5 py-6">
       <h1 className="text-2xl font-bold text-blue-900">Calendário</h1>
@@ -57,7 +62,33 @@ function Calendar() {
         </div>
       </section>
 
-      <section>{/* Dias da semana e dias do mês */}</section>
+      <section>
+        <div className="grid grid-cols-7 gap-2 text-center">
+          {["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"].map((day) => (
+            <span key={day} className="text-xs font-semibold text-slate-400">
+              {day}
+            </span>
+          ))}
+        </div>
+        <div className="grid grid-cols-7 gap-2 text-center">
+          {Array.from({ length: firstDayOfMonth }).map((_, index) => (
+            <span key={`empty-${index}`} />
+          ))}
+
+          {Array.from({ length: daysInMonth }).map((_, index) => {
+            const day = index + 1;
+
+            return (
+              <span
+                key={day}
+                className="flex aspect-square items-center justify-center rounded-full text-sm text-slate-700"
+              >
+                {day}
+              </span>
+            );
+          })}
+        </div>
+      </section>
     </main>
   );
 }
