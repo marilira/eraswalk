@@ -4,6 +4,9 @@ import Header from "./components/Header";
 import Motivation from "./components/Motivation";
 import WalkButton from "./components/WalkButton";
 import { Routes, Route } from "react-router-dom";
+import Login from "./pages/Login";
+import { Navigate, useLocation } from "react-router-dom";
+import { useAuth } from "./contexts/useAuth";
 import Calendar from "./pages/Calendar";
 import { useState } from "react";
 
@@ -16,6 +19,17 @@ function App() {
 
   const [showDeleteOptions, setShowDeleteOptions] = useState(false);
   const [showDeleteWarning, setShowDeleteWarning] = useState(false);
+
+  const location = useLocation();
+  const isLoginPage = location.pathname === "/login";
+  const { user, loading } = useAuth();
+  if (loading) {
+    return (
+      <main className="flex min-h-screen items-center justify-center text-blue-900">
+        Carregando...
+      </main>
+    );
+  }
 
   function handleWalk() {
     if (isConfirmedToday) return;
@@ -46,25 +60,38 @@ function App() {
 
   return (
     <div className="min-h-screen bg-slate-50">
-      <Header />
+      {!isLoginPage && <Header />}
 
       <Routes>
         <Route
+          path="/login"
+          element={user ? <Navigate to="/" replace /> : <Login />}
+        />
+        <Route
           path="/"
           element={
-            <main className="flex min-h-[calc(100dvh-160px)] flex-col items-center justify-center">
-              <div className="w-full max-w-md">
-                <Motivation />
-                <WalkButton
-                  onConfirm={handleWalkButton}
-                  confirmed={isConfirmedToday}
-                />
-              </div>
-            </main>
+            user ? (
+              <main className="flex min-h-[calc(100dvh-160px)] flex-col items-center justify-center">
+                <div className="w-full max-w-md">
+                  <Motivation />
+                  <WalkButton
+                    onConfirm={handleWalkButton}
+                    confirmed={isConfirmedToday}
+                  />
+                </div>
+              </main>
+            ) : (
+              <Navigate to="/login" replace />
+            )
           }
         />
 
-        <Route path="/calendario" element={<Calendar walks={walks} />} />
+        <Route
+          path="/calendario"
+          element={
+            user ? <Calendar walks={walks} /> : <Navigate to="/login" replace />
+          }
+        />
       </Routes>
 
       {showDeleteOptions && (
@@ -126,7 +153,7 @@ function App() {
         </div>
       )}
 
-      <BottomNavigation />
+      {!isLoginPage && <BottomNavigation />}
     </div>
   );
 }
