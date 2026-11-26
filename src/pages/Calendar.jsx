@@ -18,12 +18,16 @@ function Calendar({ walkDate }) {
     currentDate.getMonth() === today.getMonth();
 
   function previousMonth() {
+    if (isCurrentMonth) return;
+
     setCurrentDate((current) => {
       return new Date(current.getFullYear(), current.getMonth() - 1, 1);
     });
   }
 
   function nextMonth() {
+    if (isCurrentMonth) return;
+    
     setCurrentDate((current) => {
       return new Date(current.getFullYear(), current.getMonth() + 1, 1);
     });
