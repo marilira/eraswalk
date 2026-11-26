@@ -48,7 +48,7 @@ function App() {
           }
         />
 
-        <Route path="/calendario" element={<Calendar />} />
+        <Route path="/calendario" element={<Calendar walkDate={walkDate} />} />
       </Routes>
 
       <BottomNavigation />

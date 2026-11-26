@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-function Calendar() {
+function Calendar({ walkDate }) {
   const [currentDate, setCurrentDate] = useState(new Date(2026, 10, 26));
   const monthName = currentDate.toLocaleDateString("pt-BR", {
     month: "long",
@@ -77,6 +77,9 @@ function Calendar() {
 
           {Array.from({ length: daysInMonth }).map((_, index) => {
             const day = index + 1;
+            const dayDate = `${String(day).padStart(2, "0")}/${String(month + 1).padStart(2, "0")}/${year}`;
+            const hasWalk = walkDate === dayDate;
+
             const isToday =
               day === today.getDate() &&
               month === today.getMonth() &&
@@ -85,11 +88,21 @@ function Calendar() {
             return (
               <span
                 key={day}
-                className={`flex aspect-square items-center justify-center rounded-full text-sm font-medium ${
-                  isToday ? "bg-blue-600 text-white" : "text-slate-700"
+                className={`relative flex aspect-square items-center justify-center rounded-full text-sm font-medium ${
+                  isToday
+                    ? "bg-blue-600 text-white"
+                    : hasWalk
+                      ? "bg-blue-100 text-blue-800"
+                      : "text-slate-700"
                 }`}
               >
                 {day}
+
+                {hasWalk && isToday && (
+                  <span className="absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-white text-xs font-bold text-blue-600">
+                    ✓
+                  </span>
+                )}
               </span>
             );
           })}
