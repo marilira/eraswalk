@@ -1,7 +1,8 @@
-export default function WalkButton({ confirmed = false }) {
+export default function WalkButton({ confirmed = false, onConfirm }) {
   return (
     <div className="px-6">
       <button
+        onClick={onConfirm}
         className={`flex w-full items-center justify-center gap-2 rounded-2xl border-2 px-5 py-4 text-base font-semibold transition ${
           confirmed
             ? "border-blue-600 bg-white text-blue-600"
