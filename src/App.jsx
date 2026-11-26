@@ -14,7 +14,7 @@ function App() {
   const isConfirmedToday = confirmed && walkDate === dateBR;
 
   function handleWalk() {
-    if (confirmed) return;
+    if (isConfirmedToday) return;
 
     const ok = window.confirm(
       "Você confirma que realizou sua caminhada de hoje?",
