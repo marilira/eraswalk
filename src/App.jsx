@@ -8,7 +8,8 @@ import Login from "./pages/Login";
 import { Navigate, useLocation } from "react-router-dom";
 import { useAuth } from "./contexts/useAuth";
 import Calendar from "./pages/Calendar";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { supabase } from "./lib/supabase";
 
 function App() {
   const [walks, setWalks] = useState([]);
@@ -23,6 +24,32 @@ function App() {
   const location = useLocation();
   const isLoginPage = location.pathname === "/login";
   const { user, loading } = useAuth();
+
+  useEffect(() => {
+    if (!user) return;
+
+    async function loadWalks() {
+      const { data, error } = await supabase
+        .from("walks")
+        .select("walk_date")
+        .eq("user_id", user.id);
+
+      if (error) {
+        console.error("Erro ao carregar caminhadas:", error);
+        return;
+      }
+
+      const savedWalks = data.map((walk) => {
+        const [year, month, day] = walk.walk_date.split("-");
+        return `${day}/${month}/${year}`;
+      });
+
+      setWalks(savedWalks);
+    }
+
+    loadWalks();
+  }, [user]);
+
   if (loading) {
     return (
       <main className="flex min-h-screen items-center justify-center text-blue-900">
@@ -31,7 +58,7 @@ function App() {
     );
   }
 
-  function handleWalk() {
+  async function handleWalk() {
     if (isConfirmedToday) return;
 
     const ok = window.confirm(
@@ -39,6 +66,19 @@ function App() {
     );
 
     if (ok) {
+      const [day, month, year] = dateBR.split("/");
+
+      const { error } = await supabase.from("walks").insert({
+        user_id: user.id,
+        walk_date: `${year}-${month}-${day}`,
+      });
+
+      if (error) {
+        console.error("Erro ao registrar caminhada:", error);
+        window.alert("Não foi possível salvar sua caminhada.");
+        return;
+      }
+
       setWalks((currentWalks) => [...currentWalks, dateBR]);
     }
   }
@@ -52,15 +92,37 @@ function App() {
     handleWalk();
   }
 
-  function handleDeleteWalk() {
+  async function handleDeleteWalk() {
+    const [day, month, year] = dateBR.split("/");
+
+    const { error } = await supabase
+      .from("walks")
+      .delete()
+      .eq("user_id", user.id)
+      .eq("walk_date", `${year}-${month}-${day}`);
+
+    if (error) {
+      console.error("Erro ao excluir caminhada:", error);
+      window.alert("Não foi possível excluir a caminhada.");
+      return;
+    }
+
     setWalks((currentWalks) => currentWalks.filter((date) => date !== dateBR));
 
     setShowDeleteWarning(false);
   }
 
+  async function handleLogout() {
+    const { error } = await supabase.auth.signOut();
+
+    if (error) {
+      console.error("Erro ao sair:", error);
+    }
+  }
+
   return (
     <div className="min-h-screen bg-slate-50">
-      {!isLoginPage && <Header />}
+      {!isLoginPage && <Header onLogout={handleLogout} />}
 
       <Routes>
         <Route
