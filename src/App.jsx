@@ -3,6 +3,8 @@ import BottomNavigation from "./components/BottomNavigation";
 import Header from "./components/Header";
 import Motivation from "./components/Motivation";
 import WalkButton from "./components/WalkButton";
+import { Routes, Route } from "react-router-dom";
+import Calendar from "./pages/Calendar";
 import { useState } from "react";
 
 function App() {
@@ -22,7 +24,7 @@ function App() {
 
     if (ok) {
       setConfirmed(true);
-      setWalkDate(dateBR)
+      setWalkDate(dateBR);
     }
   }
 
@@ -30,12 +32,24 @@ function App() {
     <div className="min-h-screen bg-slate-50">
       <Header />
 
-      <main className="flex min-h-[calc(100dvh-160px)] flex-col items-center justify-center">
-        <div className="w-full max-w-md">
-          <Motivation />
-          <WalkButton onConfirm={handleWalk} confirmed={isConfirmedToday} />
-        </div>
-      </main>
+      <Routes>
+        <Route
+          path="/"
+          element={
+            <main className="flex min-h-[calc(100dvh-160px)] flex-col items-center justify-center">
+              <div className="w-full max-w-md">
+                <Motivation />
+                <WalkButton
+                  onConfirm={handleWalk}
+                  confirmed={isConfirmedToday}
+                />
+              </div>
+            </main>
+          }
+        />
+
+        <Route path="/calendario" element={<Calendar />} />
+      </Routes>
 
       <BottomNavigation />
     </div>
