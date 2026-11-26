@@ -7,12 +7,18 @@ import WalkButton from './components/WalkButton'
 function App() {
 
   return (
-    <>
+    <div className="min-h-screen bg-slate-50">
       <Header />
-      <Motivation />
-      <WalkButton />
+
+      <main className="flex min-h-[calc(100dvh-160px)] flex-col items-center justify-center">
+        <div className="w-full max-w-md">
+          <Motivation />
+          <WalkButton />
+        </div>
+      </main>
+
       <BottomNavigation />
-    </>
+    </div>
   )
 }
 

@@ -1,6 +1,6 @@
 export default function Motivation() {
   return (
-    <section className="flex flex-col items-center gap-4 px-6 py-10 text-center">
+    <section className="flex flex-col items-center gap-4 px-6 pb-10 text-center">
       <span className="text-5xl" role="img" aria-label="Pessoa caminhando">
         🚶‍♂️
       </span>
