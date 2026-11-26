@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-function Calendar({ walkDate }) {
+function Calendar({ walks }) {
   const [currentDate, setCurrentDate] = useState(new Date());
   const monthName = currentDate.toLocaleDateString("pt-BR", {
     month: "long",
@@ -83,7 +83,7 @@ function Calendar({ walkDate }) {
           {Array.from({ length: daysInMonth }).map((_, index) => {
             const day = index + 1;
             const dayDate = `${String(day).padStart(2, "0")}/${String(month + 1).padStart(2, "0")}/${year}`;
-            const hasWalk = walkDate === dayDate;
+            const hasWalk = walks.includes(dayDate);
 
             const isToday =
               day === today.getDate() &&

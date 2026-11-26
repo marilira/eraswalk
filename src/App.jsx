@@ -8,12 +8,11 @@ import Calendar from "./pages/Calendar";
 import { useState } from "react";
 
 function App() {
-  const [confirmed, setConfirmed] = useState(false);
-  const [walkDate, setWalkDate] = useState(null);
+  const [walks, setWalks] = useState([]);
   const dateBR = new Date().toLocaleDateString("pt-BR", {
     timeZone: "America/Fortaleza",
   });
-  const isConfirmedToday = confirmed && walkDate === dateBR;
+  const isConfirmedToday = walks.includes(dateBR);
 
   const [showDeleteOptions, setShowDeleteOptions] = useState(false);
   const [showDeleteWarning, setShowDeleteWarning] = useState(false);
@@ -26,8 +25,7 @@ function App() {
     );
 
     if (ok) {
-      setConfirmed(true);
-      setWalkDate(dateBR);
+      setWalks((currentWalks) => [...currentWalks, dateBR]);
     }
   }
 
@@ -41,8 +39,8 @@ function App() {
   }
 
   function handleDeleteWalk() {
-    setConfirmed(false);
-    setWalkDate(null);
+    setWalks((currentWalks) => currentWalks.filter((date) => date !== dateBR));
+
     setShowDeleteWarning(false);
   }
 
@@ -66,7 +64,7 @@ function App() {
           }
         />
 
-        <Route path="/calendario" element={<Calendar walkDate={walkDate} />} />
+        <Route path="/calendario" element={<Calendar walks={walks} />} />
       </Routes>
 
       {showDeleteOptions && (
