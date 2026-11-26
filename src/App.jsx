@@ -1,4 +1,5 @@
 import './App.css'
+import BottomNavigation from './components/BottomNavigation'
 import Header from './components/Header'
 import Motivation from './components/Motivation'
 import WalkButton from './components/WalkButton'
@@ -10,6 +11,7 @@ function App() {
       <Header />
       <Motivation />
       <WalkButton />
+      <BottomNavigation />
     </>
   )
 }
