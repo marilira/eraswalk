@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 function Calendar({ walkDate }) {
-  const [currentDate, setCurrentDate] = useState(new Date(2026, 10, 26));
+  const [currentDate, setCurrentDate] = useState(new Date());
   const monthName = currentDate.toLocaleDateString("pt-BR", {
     month: "long",
     year: "numeric",
@@ -70,6 +70,7 @@ function Calendar({ walkDate }) {
             </span>
           ))}
         </div>
+
         <div className="grid grid-cols-7 gap-2 text-center">
           {Array.from({ length: firstDayOfMonth }).map((_, index) => (
             <span key={`empty-${index}`} />
@@ -106,6 +107,17 @@ function Calendar({ walkDate }) {
               </span>
             );
           })}
+        </div>
+        <div className="mt-2 flex flex-wrap justify-center gap-4 border-t border-slate-100 pt-4">
+          <div className="flex items-center gap-2">
+            <span className="h-3 w-3 rounded-full bg-blue-600" />
+            <span className="text-xs text-slate-500">Hoje</span>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <span className="h-3 w-3 rounded-full bg-blue-100" />
+            <span className="text-xs text-slate-500">Caminhada</span>
+          </div>
         </div>
       </section>
     </main>
