@@ -1,6 +1,7 @@
 import './App.css'
 import Header from './components/Header'
 import Motivation from './components/Motivation'
+import WalkButton from './components/WalkButton'
 
 function App() {
 
@@ -8,6 +9,7 @@ function App() {
     <>
       <Header />
       <Motivation />
+      <WalkButton />
     </>
   )
 }
