@@ -18,7 +18,7 @@ function Calendar({ walks }) {
     currentDate.getMonth() === today.getMonth();
 
   function previousMonth() {
-    if (isCurrentMonth) return;
+    //if (isCurrentMonth) return;
 
     setCurrentDate((current) => {
       return new Date(current.getFullYear(), current.getMonth() - 1, 1);
